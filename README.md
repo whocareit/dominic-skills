@@ -6,7 +6,7 @@
 
 | Skill | 用途 |
 | --- | --- |
-| [`rednote-graphic-audit`](skills/rednote-graphic-audit/) | 基于标题、正文、标签和有序配图，做发布前八维自检与逐图改进建议 |
+| [`rednote-graphic-audit`](skills/rednote-graphic-audit/) | 基于标题、正文、标签和有序配图，生成有依据的文档式发布前分析报告 |
 
 ## 安装
 
@@ -35,7 +35,7 @@ python3 scripts/package_workbuddy.py
 ```text
 请用 rednote-graphic-audit 检查这篇待发布的小红书图文笔记。
 标题、正文和标签在 note.md，图片按文件名前的序号发布。
-重点看标题与正文是否一致、每张图的作用、图文是否重复，并给出优先修改项。
+重点看标题与正文是否一致、每张图的作用、图文是否重复；请给我完整的文档式报告、2—3 个标题版本和一版正文整理稿。
 ```
 
 ## 设计原则

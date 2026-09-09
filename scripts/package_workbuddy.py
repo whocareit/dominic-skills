@@ -19,6 +19,10 @@ def main() -> None:
     _, separator, body = remainder.partition("\n---\n")
     if not separator:
         raise ValueError("Canonical SKILL.md has invalid frontmatter")
+    body = body.replace(
+        "[八维分析量表](references/audit-rubric.md)",
+        "@references/audit-rubric.md 中的八维分析量表",
+    )
 
     header = """---
 name: rednote-graphic-audit
@@ -28,7 +32,7 @@ description: 基于标题、正文、标签和有序配图，完成小红书图�
 description_zh: 基于标题、正文、标签和有序配图，完成小红书图文笔记发布前自检与逐图改进建议。
 description_en: Audit a Xiaohongshu/RED graphic note before publication and provide evidence-based image-by-image revisions.
 category: writing
-version: 0.1.0
+version: 0.2.0
 author: Dominic
 ---
 """

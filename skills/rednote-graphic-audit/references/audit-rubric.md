@@ -1,55 +1,39 @@
-# Eight-dimension audit rubric
+# 小红书图文笔记八维分析量表
 
-Use this rubric to make findings comparable without turning judgment into a fake score. For each dimension, report `通过`, `需调整`, or `信息不足`, cite the supplied evidence, and recommend a change only when it solves a named problem.
+量表用于保证分析不漏项，不用于制造虚假的精确分数。每个重要结论都要对应输入中的文字位置或图片序号，并说明它怎样影响读者理解。
 
-## 1. Topic, reader, and goal
+## 1. 当前主题、核心信息与内容目标
 
-Check whether the note has one identifiable topic, a plausible intended reader, and a clear reader outcome. Flag mixed topics, unexplained audience assumptions, or a goal that changes midway.
+判断笔记是否围绕一个可概括的主题，读者看完应获得什么，以及用户填写的分享、搜索、收藏、互动或转化目标是否与现有内容一致。主题或目标无法从输入判断时直接说明。
 
-## 2. Title and promise
+## 2. 目标读者推断
 
-Check whether the title identifies the subject or situation, creates an accurate expectation, and matches what the note delivers. Flag vague objects, unsupported claims, clickbait gaps, invented numbers, or a promise that the body never fulfills.
+只根据标题、正文、标签和图片推断可能的读者，并标注低、中或高置信度及依据。没有账号资料时，不把推断写成确定的账号定位，也不由此延伸长期内容策略。
 
-## 3. Opening and body structure
+## 3. 标题与开头表达
 
-Check whether the opening enters the topic quickly and whether the body moves through a readable logic such as problem → evidence/process → result → takeaway. Flag long setup, repeated points, buried conclusions, missing transitions, or paragraphs that carry too many ideas.
+检查标题是否说明对象或场景、形成准确预期，并被正文兑现；检查开头是否尽快进入主题。重点识别对象不明、承诺过度、无依据数字、铺垫过长、标题和开头重复等问题。
 
-## 4. Value, evidence, and credibility
+## 4. 正文结构与表达效率
 
-Identify the note's useful information: a result, method, comparison, example, lesson, or reusable action. Check whether claims are supported by the submitted material. Flag generic advice, unverifiable social proof, implied results not shown, or certainty beyond the evidence.
+还原正文的实际结构，例如问题 → 过程或证据 → 结果 → 总结。检查段落层次、信息顺序、过渡、重复、绕圈、结论埋得太深、一个段落承担过多信息等问题。
 
-## 5. Cover communication
+## 5. 信息实体、完整性与可信度
 
-Check the first image for a single dominant message, title-image agreement, readable hierarchy, sufficient contrast, and avoidance of distracting secondary text. Judge the cover as a communication surface, not by personal taste.
+按主题提取产品、地点、人物、数字、步骤、注意事项和其他关键实体。检查同一信息在标题、正文和图片中是否一致，结论是否有素材支撑，是否缺少读者理解或行动所需的关键条件。没有证据时不补写。
 
-## 6. Individual-image clarity
+## 6. 单图作用与可读性
 
-For every image, record:
+按序检查每张图的可见内容、OCR 文字、核心信息和实际作用，可使用封面、问题、步骤、细节、证据、总结或其他角色。说明文字大小、信息密度、裁切、层级、对比度和关键证据可见性带来的阅读影响；无法辨认的文字不得猜测。
 
-- observable visual content and readable text;
-- its role: cover, context, problem, process, comparison, evidence, result, summary, or CTA;
-- the one message a reader should retain;
-- legibility, information density, crop, hierarchy, and whether key evidence is visible;
-- the smallest useful fix.
+## 7. 图片顺序与图文配合
 
-Never infer text that cannot be read. Never skip an image.
+检查图片顺序是否形成连续路径，每张图是否承担独立作用，以及标题、正文、图片和标签是否围绕同一主张。重点找出重复、矛盾、断层、缺少步骤、证据出现太晚、相邻图片角色重复等问题。
 
-## 7. Sequence and cross-media consistency
+## 8. 当前内容的整理与发布准备
 
-Check whether image order creates a coherent path, each image earns its place, and title, body, images, and captions support the same main claim. Flag duplicated information, contradictions, abrupt jumps, missing steps, repeated roles, or a stronger result that should appear earlier.
+检查标签是否真实描述当前主题，结尾引导是否自然，是否满足用户明确提供的顺序、字数、必带信息、披露等约束。整理标题和正文时保持原主题、原意和事实；当前平台规则只有在用户要求且能够查证官方来源时才引用。
 
-## 8. Tags, CTA, and publication readiness
+## 问题优先级
 
-Check whether tags describe the actual topic instead of broad unrelated traffic terms, and whether the CTA follows naturally from the content. Also check supplied constraints such as image order, required mentions, disclosures, or length. Do not invent current platform limits or policies; verify them from current official sources only when the user asks and tools allow it.
-
-## Prioritization
-
-Rank issues in this order:
-
-1. factual or credibility risk;
-2. title/content mismatch or missing core message;
-3. unreadable or missing visual evidence;
-4. broken sequence or major repetition;
-5. wording and cosmetic polish.
-
-Do not fill a report with low-impact edits while a higher-impact issue remains unresolved.
+依次处理：事实或可信度风险；标题、主题与内容不一致；核心信息或证据缺失；图片不可读或顺序断裂；大面积重复；最后才是字词和视觉细节。不要用大量低影响润色掩盖仍未解决的高影响问题。
