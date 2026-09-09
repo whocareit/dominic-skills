@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rednote Graphic Audit"
+  short_description: "逐图检查小红书标题、正文、标签、配图与发布顺序是否一致"
+  default_prompt: "使用 $rednote-graphic-audit 检查这篇小红书图文笔记的标题、正文、标签和配图。"
