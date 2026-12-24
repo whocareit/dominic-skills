@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build the WorkBuddy upload zip from the canonical Agent Skill."""
+"""Build WorkBuddy upload zips from the canonical Agent Skills."""
 
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -8,23 +9,20 @@ import shutil
 
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "rednote-graphic-audit"
-SOURCE = ROOT / "skills" / NAME
-OUTPUT = ROOT / "dist" / f"{NAME}-workbuddy.zip"
+DIST = ROOT / "dist"
 
 
-def main() -> None:
-    source_text = (SOURCE / "SKILL.md").read_text(encoding="utf-8")
-    _, _, remainder = source_text.partition("---\n")
-    _, separator, body = remainder.partition("\n---\n")
-    if not separator:
-        raise ValueError("Canonical SKILL.md has invalid frontmatter")
-    body = body.replace(
-        "[八维分析量表](references/audit-rubric.md)",
-        "@references/audit-rubric.md 中的八维分析量表",
-    )
+@dataclass(frozen=True)
+class SkillSpec:
+    name: str
+    header: str
+    replacements: tuple[tuple[str, str], ...]
 
-    header = """---
+
+SKILLS: tuple[SkillSpec, ...] = (
+    SkillSpec(
+        name="rednote-graphic-audit",
+        header="""---
 name: rednote-graphic-audit
 display_name: 小红书图文笔记发布前自检
 display_name_en: Rednote Graphic Audit
@@ -35,20 +33,74 @@ category: writing
 version: 0.2.0
 author: Dominic
 ---
-"""
+""",
+        replacements=(
+            (
+                "[八维分析量表](references/audit-rubric.md)",
+                "@references/audit-rubric.md 中的八维分析量表",
+            ),
+        ),
+    ),
+    SkillSpec(
+        name="courseware-anti-ai-style",
+        header="""---
+name: courseware-anti-ai-style
+display_name: 公开课课件去 AI 味参考（按需调用）
+display_name_en: Courseware Anti-AI Style (On-Demand)
+description: 仅在用户明确点名调用时作为参考生效，切勿默认自动触发。为公开课互动课件提供去 AI 味防坑思路、全学科参考色板与希沃大屏指标，保留创作自由，不套死板模板。
+description_zh: 仅在用户明确点名调用时作为参考生效，切勿默认自动触发。为公开课互动课件提供去 AI 味防坑思路、全学科参考色板与希沃大屏指标，保留创作自由，不套死板模板。
+description_en: Explicit on-demand reference ONLY — DO NOT auto-invoke. Optional anti-AI-slop design guardrails, subject palettes, and classroom large-screen tips for interactive courseware.
+category: design
+version: 0.1.0
+author: Dominic
+---
+""",
+        replacements=(
+            (
+                "[反 AI 味自检与大屏参考](references/anti-slop-checklist.md)",
+                "@references/anti-slop-checklist.md 中的反 AI 味自检与大屏参考",
+            ),
+            (
+                "[全学科参考色板与媒介锚点](references/design-tokens.md)",
+                "@references/design-tokens.md 中的全学科参考色板与媒介锚点",
+            ),
+        ),
+    ),
+)
 
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+
+def build_skill(spec: SkillSpec) -> Path:
+    source = ROOT / "skills" / spec.name
+    output = DIST / f"{spec.name}-workbuddy.zip"
+
+    source_text = (source / "SKILL.md").read_text(encoding="utf-8")
+    _, _, remainder = source_text.partition("---\n")
+    _, separator, body = remainder.partition("\n---\n")
+    if not separator:
+        raise ValueError(f"Canonical SKILL.md for {spec.name} has invalid frontmatter")
+
+    for old, new in spec.replacements:
+        body = body.replace(old, new)
+
+    output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as temporary:
-        package = Path(temporary) / NAME
+        package = Path(temporary) / spec.name
         package.mkdir()
-        (package / "SKILL.md").write_text(header + body, encoding="utf-8")
-        shutil.copytree(SOURCE / "references", package / "references")
-        with ZipFile(OUTPUT, "w", ZIP_DEFLATED) as archive:
+        (package / "SKILL.md").write_text(spec.header + body, encoding="utf-8")
+        refs = source / "references"
+        if refs.exists():
+            shutil.copytree(refs, package / "references")
+        with ZipFile(output, "w", ZIP_DEFLATED) as archive:
             for path in sorted(package.rglob("*")):
                 if path.is_file():
                     archive.write(path, path.relative_to(package.parent))
 
-    print(OUTPUT)
+    return output
+
+
+def main() -> None:
+    for spec in SKILLS:
+        print(build_skill(spec))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Courseware Anti-AI Style"
+  short_description: "按需显式调用的公开课课件去 AI 味设计参考（不默认自动触发）"
+  default_prompt: "本次请按需参考 $courseware-anti-ai-style 的去 AI 味原则与希沃大屏规范（保留创意、不套死板模板），帮我设计或优化这份互动课件。"
