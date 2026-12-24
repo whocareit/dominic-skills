@@ -7,7 +7,7 @@
 | Skill | 调用方式 | 用途 |
 | --- | --- | --- |
 | [`rednote-graphic-audit`](skills/rednote-graphic-audit/) | 按需使用 | 基于标题、正文、标签和有序配图，生成有依据的文档式发布前分析报告 |
-| [`courseware-anti-ai-style`](skills/courseware-anti-ai-style/) | **仅按需显式调用（不默认触发）** | 公开课互动课件去 AI 味参考、希沃 8 米大屏指标、全学科参考色板与「1 图反推个人 Skill」结构 |
+| [`courseware-anti-ai-style`](skills/courseware-anti-ai-style/) | **仅按需显式调用（不默认触发）** | 公开课互动课件新建防土味与原地修复土味旧课件参考、全学科参考色板与希沃 8 米大屏指标 |
 
 > 完整多平台安装与「按需参考、绝不默认干扰」说明见：[`docs/courseware-anti-ai-style-安装与使用手册.md`](docs/courseware-anti-ai-style-安装与使用手册.md)。
 
