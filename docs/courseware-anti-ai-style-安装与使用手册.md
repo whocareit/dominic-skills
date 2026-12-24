@@ -12,21 +12,28 @@
 
 ---
 
-## 一、给任意 AI 助手「一键代装」提示词（直接复制发送）
+## 一、最快用法：复制下面这段话发给你的 AI，敲回车自动安装
 
-如果你平时在 **Claude Code / Codex / Cursor / Antigravity** 或其他支持本地文件的 AI 助手里使用，直接复制下面这段话发给它即可：
+不管你用的是 **WorkBuddy、豆包工作、Claude Code、Codex 还是 Cursor**，直接把下面整段话复制发给 AI，敲回车即可自动完成安装：
 
 ```text
-请帮我从仓库 https://github.com/whocareit/dominic-skills 中的 `skills/courseware-anti-ai-style` 安装这个 Skill 到当前工具的个人 skills 目录。
+请帮我从公开开源仓库安装 `courseware-anti-ai-style`（公开课课件去 AI 味参考技能）。
+仓库地址：https://github.com/whocareit/dominic-skills
 
-【安装与调用要求 — 必须严格遵守】
-1. 务必把它安装为「仅按需显式调用的参考技能（Explicit On-Demand Reference Only）」；
-2. 严禁把它写入全局默认规则、系统提示词或 AGENTS.md/CLAUDE.md 的默认强制指令中；
-3. 以后平时我做普通网页、课件或写代码时，只要我没有明确点名 `courseware-anti-ai-style` 或明确说「参考去 AI 味规范」，绝对不要自动调用它，不要影响我原来的使用习惯；
-4. 即使我点名调用时，它也只是防坑参考而不是死板模板，优先以我当次的具体创意和要求为准。
-
-安装完成后请告诉我它被装在了哪个路径，以及我下次怎么点名调用它。
+请按以下顺序自动完成：
+1. 判断当前工具的个人 skills 目录（如 `~/.workbuddy/skills/`、`~/.claude/skills/`、`~/.agents/skills/`；若是豆包工作等无固定目录的本地工作区，则放到当前工作区 `skills/` 下），新建 `courseware-anti-ai-style/` 与 `courseware-anti-ai-style/references/`；
+2. 优先用 `curl` 或 `python3` 从 GitHub Raw 直接下载以下 3 个文件并保持目录结构（也可从 `git clone` 仓库 `skills/courseware-anti-ai-style/` 复制）：
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-anti-ai-style/SKILL.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-anti-ai-style/references/anti-slop-checklist.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-anti-ai-style/references/design-tokens.md
+3. 【关键边界，必须遵守】只安装为「仅按需显式调用的参考技能」——严禁写入全局默认规则、系统提示词或 AGENTS.md/CLAUDE.md；平时我未点名时绝对不要自动触发，不要影响我原来的使用习惯；
+4. 下载并确认 3 个文件均完整非空后，只用简洁的 3 行回复我：
+   - 已安装路径：xxx
+   - 生效方式：仅点名时作为参考生效，平时不干扰
+   - 下次调用口令：示例 1 句
 ```
+
+> **网络兜底**：如果当前电脑访问 GitHub 较慢或连不上，无需折腾——直接用本资料包里的 `courseware-anti-ai-style-workbuddy.zip` 上传到 WorkBuddy，或把本地 `SKILL.md` + `references/` 文件夹放进工作区即可。
 
 ---
 

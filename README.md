@@ -49,6 +49,21 @@ python3 scripts/package_workbuddy.py
 
 ### `courseware-anti-ai-style`（显式点名才调用）
 
+**一句话让 AI 自动安装（复制发给 AI，敲回车即可）：**
+
+```text
+请帮我从公开开源仓库 https://github.com/whocareit/dominic-skills 安装 `courseware-anti-ai-style`（仅按需显式调用的参考技能）：
+1. 放到当前工具的个人 skills 目录（如 `~/.workbuddy/skills/`、`~/.claude/skills/`、`~/.agents/skills/`；豆包工作等本地工作区则放 `./skills/`）下的 `courseware-anti-ai-style/`，保持 `SKILL.md` 与 `references/` 结构；
+2. 用 `curl`/`python3` 拉取 `main` 分支以下 3 个文件（或从仓库复制）：
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-anti-ai-style/SKILL.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-anti-ai-style/references/anti-slop-checklist.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-anti-ai-style/references/design-tokens.md
+3. 严禁写入全局默认规则/系统提示词；平时我未点名时不要自动触发；
+4. 完成后用 3 行告诉我：已安装路径、生效方式、下次调用口令。
+```
+
+**点名调用示例：**
+
 ```text
 本次请按需参考 courseware-anti-ai-style 的去 AI 味思路和希沃大屏指标（不要套死板模板，优先保留我的课题创意），帮我设计一版互动课件。
 ```
