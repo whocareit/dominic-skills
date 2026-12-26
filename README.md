@@ -8,8 +8,9 @@
 | --- | --- | --- |
 | [`rednote-graphic-audit`](skills/rednote-graphic-audit/) | 按需使用 | 基于标题、正文、标签和有序配图，生成有依据的文档式发布前分析报告 |
 | [`courseware-anti-ai-style`](skills/courseware-anti-ai-style/) | **仅按需显式调用（不默认触发）** | 公开课互动课件新建防土味与原地修复土味旧课件参考、全学科参考色板与希沃 8 米大屏指标 |
+| [`courseware-assets-sfx`](skills/courseware-assets-sfx/) | **仅按需显式调用（不默认触发）** | 10 条原创合成 CC0 无版权课堂交互音效（184 KB）、20 个统一线性 SVG 图标模板与真实文物/老照片开放图源检索指引 |
 
-> 完整多平台安装与「按需参考、绝不默认干扰」说明见：[`docs/courseware-anti-ai-style-安装与使用手册.md`](docs/courseware-anti-ai-style-安装与使用手册.md)。
+> 完整多平台安装与「按需参考、绝不默认干扰」说明见：[`docs/courseware-anti-ai-style-安装与使用手册.md`](docs/courseware-anti-ai-style-安装与使用手册.md) 与 [`docs/courseware-assets-sfx-安装与使用手册.md`](docs/courseware-assets-sfx-安装与使用手册.md)。
 
 ## 安装
 
@@ -19,15 +20,15 @@
 
 ### Claude Code
 
-个人使用时复制到 `~/.claude/skills/`；项目内共享时复制到项目的 `.claude/skills/`。调用名为 `/rednote-graphic-audit` 或 `/courseware-anti-ai-style`。
+个人使用时复制到 `~/.claude/skills/`；项目内共享时复制到项目的 `.claude/skills/`。调用名为 `/rednote-graphic-audit`、`/courseware-anti-ai-style` 或 `/courseware-assets-sfx`。
 
 ### 豆包工作（教师工作台）
 
-无需打包插件：把 `skills/courseware-anti-ai-style/` 里的 `SKILL.md` 与 `references/` 放进本地参考夹，**平时不提它就完全不影响原习惯**；需要参考时在对话开头显式说明「本次请先参考 `SKILL.md` 与 `references/`」。详见[安装与使用手册](docs/courseware-anti-ai-style-安装与使用手册.md)。
+无需打包插件：把 `skills/courseware-anti-ai-style/` 或 `skills/courseware-assets-sfx/` 放进本地参考夹，**平时不提它就完全不影响原习惯**；需要参考时在对话开头显式说明「本次请先参考对应 `SKILL.md`」。详见[去 AI 味手册](docs/courseware-anti-ai-style-安装与使用手册.md)与[无版权音效与素材手册](docs/courseware-assets-sfx-安装与使用手册.md)。
 
 ### WorkBuddy
 
-从 [Releases](https://github.com/whocareit/dominic-skills/releases) 下载对应 `*-workbuddy.zip`（如 `rednote-graphic-audit-workbuddy.zip` 或 `courseware-anti-ai-style-workbuddy.zip`）并上传安装。该附件在打 `v*` tag 时由 CI 自动构建并挂载。
+从 [Releases](https://github.com/whocareit/dominic-skills/releases) 下载对应 `*-workbuddy.zip`（如 `rednote-graphic-audit-workbuddy.zip`、`courseware-anti-ai-style-workbuddy.zip` 或 `courseware-assets-sfx-workbuddy.zip`）并上传安装。该附件在打 `v*` tag 时由 CI 自动构建并挂载。
 
 本地也可以自己生成：
 
@@ -66,6 +67,31 @@ python3 scripts/package_workbuddy.py
 
 ```text
 本次请按需参考 courseware-anti-ai-style 的去 AI 味思路和希沃大屏指标（不要套死板模板，优先保留我的课题创意），帮我设计一版互动课件。
+```
+
+### `courseware-assets-sfx`（显式点名才调用）
+
+**一句话让 AI 自动安装（复制发给 AI，敲回车即可）：**
+
+```text
+请帮我从公开开源仓库 https://github.com/whocareit/dominic-skills 安装 `courseware-assets-sfx`（仅按需显式调用的课件无版权音效与素材参考技能）：
+1. 放到当前工具的个人 skills 目录（如 `~/.workbuddy/skills/`、`~/.claude/skills/`、`~/.agents/skills/`；豆包工作等本地工作区则放 `./skills/`）下的 `courseware-assets-sfx/`，保持 `SKILL.md`、`references/` 与 `assets/sfx/` 结构；
+2. 优先用 `git clone` 仓库 `skills/courseware-assets-sfx/` 整夹复制，或用 `curl`/`python3` 拉取 `main` 分支以下文件：
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-assets-sfx/SKILL.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-assets-sfx/references/sfx-and-webaudio.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-assets-sfx/references/icon-guide.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-assets-sfx/references/real-asset-finder.md
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-assets-sfx/assets/sfx/manifest.json
+   - https://raw.githubusercontent.com/whocareit/dominic-skills/main/skills/courseware-assets-sfx/assets/sfx/LICENSE-CC0.txt
+   以及 10 条原创 CC0 音效 WAV（`01_ui_click.wav` 至 `10_reset_whoosh.wav`）；
+3. 严禁写入全局默认规则/系统提示词；平时我未点名时不要自动触发；
+4. 完成后用 3 行告诉我：已安装路径、内置资产与下次调用口令。
+```
+
+**点名调用示例：**
+
+```text
+本次请按需参考 courseware-assets-sfx，帮我把当前课件里的 Emoji 按钮换成统一线性 SVG 小图标，并内嵌 CC0 课堂交互音效（点击/答对/温和答错/重置），右上角加静音开关。
 ```
 
 ## 设计原则

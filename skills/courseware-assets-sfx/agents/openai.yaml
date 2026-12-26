@@ -1,0 +1,4 @@
+interface:
+  display_name: "Courseware Assets & CC0 SFX"
+  short_description: "按需显式调用的课件无版权音效、统一 SVG 图标规范与真实图源检索参考（不默认自动触发）"
+  default_prompt: "本次请按需参考 $courseware-assets-sfx，帮我补齐 CC0 无版权课堂交互音效、统一线性 SVG 小图标或检索真实文物来源页。"

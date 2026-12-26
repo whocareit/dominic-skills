@@ -1,0 +1,9 @@
+CC0 1.0 Universal (Public Domain Dedication)
+
+All 10 WAV audio files in this directory (`01_ui_click.wav` through `10_reset_whoosh.wav`)
+were synthesized from scratch using pure mathematical DSP equations in Python (sine harmonics,
+exponential envelopes, and bandpass-filtered pseudo-random noise). Zero external recordings,
+zero third-party sound banks, and zero copyrighted samples were used.
+
+You may copy, modify, distribute, embed as base64 in HTML courseware, and use these audio
+files for educational, personal, or commercial purposes without attribution or royalties.
